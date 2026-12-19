@@ -1,0 +1,487 @@
+openapi: 3.0.3
+info:
+  title: NPShop Sysmodule Install Streaming API
+  version: 1.1.0
+  description: Endpoints usados pelo sysmodule do Nintendo Switch para fila de instalação streaming e exclusão de títulos.
+servers:
+  - url: https://npshop.com.br
+paths:
+  /api/consoles/sysmodule/install/enqueue:
+    post:
+      summary: Enfileirar instalação streaming para um console
+      tags: [Sysmodule Install]
+      security:
+        - sanctumAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/EnqueueRequest'
+            example:
+              device_id: A1B2C3D4E5F60718
+              game_id: 0100A5B00BDC6000
+              action: install_stream
+              download_url: https://npshop.com.br/download/game/321
+              storage: sd
+              expected_size: 7091216384
+              content_name: Mario Kart 8 Deluxe
+              metadata:
+                source: admin_panel
+      responses:
+        '200':
+          description: Job enfileirado (ou idempotente)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/EnqueueResponse'
+        '403':
+          description: Sem permissão ou console sem premium
+  /api/consoles/ldn-relay/assignment/pull:
+    post:
+      summary: Puxar assignment para o sysmodule
+      tags: [Sysmodule Install]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [device_id]
+              properties:
+                device_id:
+                  type: string
+                  maxLength: 96
+            example:
+              device_id: A1B2C3D4E5F60718
+      responses:
+        '200':
+          description: Assignment de instalação ou idle
+          content:
+            application/json:
+              schema:
+                oneOf:
+                  - $ref: '#/components/schemas/InstallAssignmentResponse'
+                  - $ref: '#/components/schemas/DeleteAssignmentResponse'
+                  - $ref: '#/components/schemas/IdleAssignmentResponse'
+              examples:
+                install:
+                  value:
+                    action: install_stream
+                    version: 42
+                    task_id: inst_01JTBQPVJPS6BR2F8S8Q7P4DGT
+                    game_id: 0100A5B00BDC6000
+                    download_url: https://npshop.com.br/download/game/321
+                    install_url: https://npshop.com.br/download/game/321
+                    content_name: Mario Kart 8 Deluxe
+                    storage: sd
+                    expected_size: 7091216384
+                    authorization_token: 2f458fef-95be-4936-8dd9-8be4a4f6a81c
+                    status: queued
+                    stage: queued
+                delete:
+                  value:
+                    action: delete_title
+                    version: 43
+                    task_id: inst_01JTBQPVJPS6BR2F8S8Q7P4ZZZ
+                    title_id: 0100A5B00BDC6000
+                    delete_mode: all
+                    game_id: 0100A5B00BDC6000
+                    status: queued
+                    stage: queued
+                idle:
+                  value:
+                    action: idle
+                    version: 0
+  /api/consoles/sysmodule/install/progress:
+    post:
+      summary: Reportar progresso do job de instalação
+      tags: [Sysmodule Install]
+      parameters:
+        - in: header
+          name: X-Device-ID
+          required: false
+          schema:
+            type: string
+        - in: header
+          name: X-Correlation-ID
+          required: false
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ProgressRequest'
+            example:
+              device_id: A1B2C3D4E5F60718
+              task_id: inst_01JTBQPVJPS6BR2F8S8Q7P4DGT
+              status: running
+              stage: download
+              downloaded_bytes: 268435456
+              percent: 12
+              http_code: 206
+              message: downloading chunk 8
+      responses:
+        '200':
+          description: Progresso aceito
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProgressResponse'
+              example:
+                ok: true
+                code: ok
+                message: progress_accepted
+                correlation_id: corr-3f13
+                task_id: inst_01JTBQPVJPS6BR2F8S8Q7P4DGT
+                version: 42
+                status: running
+                stage: download
+                percent: 12
+                downloaded_bytes: 268435456
+                expected_size: 7091216384
+                finished_at: null
+        '409':
+          description: Transição inválida
+  /api/consoles/state/report:
+    post:
+      summary: Reportar estado atual do console (inclui installed_games)
+      tags: [Sysmodule Install]
+      parameters:
+        - in: header
+          name: X-Device-ID
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [device_id]
+              properties:
+                device_id:
+                  type: string
+                installed_games:
+                  type: array
+                  maxItems: 512
+                  items:
+                    type: object
+                    properties:
+                      title_id:
+                        type: string
+                        pattern: '^[A-F0-9]{16}$'
+                      title:
+                        type: string
+                        maxLength: 255
+                      version:
+                        type: string
+                        maxLength: 64
+                      size_bytes:
+                        type: integer
+                        minimum: 0
+      responses:
+        '200':
+          description: Estado aceito e persistido
+  /consoles/sysmodule/install/queue/delete:
+    post:
+      summary: Enfileirar exclusão de títulos (web autenticado)
+      tags: [Sysmodule Install]
+      security:
+        - sanctumAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [device_id, title_ids, delete_mode]
+              properties:
+                device_id:
+                  type: string
+                title_ids:
+                  type: array
+                  minItems: 1
+                  maxItems: 20
+                  items:
+                    type: string
+                    pattern: '^[A-F0-9]{16}$'
+                delete_mode:
+                  type: string
+                  example: all
+      responses:
+        '200':
+          description: Itens criados/ignorados por idempotência
+  /devices/{deviceId}/installed-games:
+    get:
+      summary: Listar jogos instalados por device a partir do último console_state
+      tags: [Sysmodule Install]
+      security:
+        - sanctumAuth: []
+      parameters:
+        - in: path
+          name: deviceId
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Lista normalizada de jogos instalados
+  /api/hb/games/ticket:
+    post:
+      summary: Resolver URL final de download para o sysmodule
+      tags: [Sysmodule Install]
+      parameters:
+        - in: header
+          name: X-Device-ID
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                type:
+                  type: string
+                  enum: [game, update, dlc]
+                id:
+                  type: integer
+                task_id:
+                  type: string
+                download_url:
+                  type: string
+      responses:
+        '200':
+          description: URL resolvida + token opcional
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TicketResponse'
+components:
+  securitySchemes:
+    sanctumAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: Sanctum
+  schemas:
+    EnqueueRequest:
+      type: object
+      required: [device_id, storage]
+      properties:
+        task_id:
+          type: string
+        device_id:
+          type: string
+        game_id:
+          type: string
+        action:
+          type: string
+          enum: [install_stream, download_install, install, delete_title]
+          default: install_stream
+        title_id:
+          type: string
+          pattern: '^[A-F0-9]{16}$'
+        delete_mode:
+          type: string
+          example: all
+        download_url:
+          type: string
+          format: uri
+        manifest_url:
+          type: string
+          format: uri
+        resolved_url:
+          type: string
+          format: uri
+        content_name:
+          type: string
+        storage:
+          type: string
+          enum: [sd, nand]
+        expected_size:
+          type: integer
+          minimum: 0
+        authorization_token:
+          type: string
+        install_manifest:
+          type: object
+          additionalProperties: true
+        metadata:
+          type: object
+          additionalProperties: true
+    EnqueueResponse:
+      type: object
+      properties:
+        ok:
+          type: boolean
+        code:
+          type: string
+        message:
+          type: string
+        correlation_id:
+          type: string
+        task_id:
+          type: string
+        version:
+          type: integer
+        status:
+          type: string
+        stage:
+          type: string
+        created:
+          type: boolean
+    InstallAssignmentResponse:
+      type: object
+      required: [action, version, task_id, download_url, storage, expected_size]
+      properties:
+        action:
+          type: string
+        version:
+          type: integer
+        task_id:
+          type: string
+        game_id:
+          type: string
+        download_url:
+          type: string
+        install_url:
+          type: string
+        manifest_url:
+          type: string
+          nullable: true
+        install_manifest:
+          type: object
+          nullable: true
+          additionalProperties: true
+        content_name:
+          type: string
+        storage:
+          type: string
+          enum: [sd, nand]
+        expected_size:
+          type: integer
+        authorization_token:
+          type: string
+          nullable: true
+        status:
+          type: string
+        stage:
+          type: string
+    DeleteAssignmentResponse:
+      type: object
+      required: [action, version, task_id, title_id, delete_mode]
+      properties:
+        action:
+          type: string
+          enum: [delete_title]
+        version:
+          type: integer
+        task_id:
+          type: string
+        title_id:
+          type: string
+          pattern: '^[A-F0-9]{16}$'
+        delete_mode:
+          type: string
+        game_id:
+          type: string
+        status:
+          type: string
+        stage:
+          type: string
+    IdleAssignmentResponse:
+      type: object
+      properties:
+        action:
+          type: string
+          example: idle
+        version:
+          type: integer
+          example: 0
+    ProgressRequest:
+      type: object
+      required: [device_id, task_id]
+      properties:
+        device_id:
+          type: string
+        task_id:
+          type: string
+        status:
+          type: string
+          enum: [queued, running, downloaded, installed, failed]
+        stage:
+          type: string
+        expected_size:
+          type: integer
+          minimum: 0
+        downloaded_bytes:
+          type: integer
+          minimum: 0
+        percent:
+          type: integer
+          minimum: 0
+          maximum: 100
+        http_code:
+          type: integer
+        message:
+          type: string
+        resolved_url:
+          type: string
+        authorization_token:
+          type: string
+        metadata:
+          type: object
+          additionalProperties: true
+    ProgressResponse:
+      type: object
+      properties:
+        ok:
+          type: boolean
+        code:
+          type: string
+        message:
+          type: string
+        correlation_id:
+          type: string
+        task_id:
+          type: string
+        version:
+          type: integer
+        status:
+          type: string
+        stage:
+          type: string
+        percent:
+          type: integer
+        downloaded_bytes:
+          type: integer
+        expected_size:
+          type: integer
+        finished_at:
+          type: string
+          nullable: true
+    TicketResponse:
+      type: object
+      properties:
+        ok:
+          type: boolean
+        code:
+          type: string
+        message:
+          type: string
+        provider:
+          type: string
+        download_url:
+          type: string
+        authorization_token:
+          type: string
+          nullable: true
+        grant_id:
+          type: string
+          nullable: true

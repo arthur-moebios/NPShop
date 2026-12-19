@@ -1,0 +1,45 @@
+public/beta/
+public/stable/
+scratch/*.log
+scratch/*.pid
+scratch/*.json
+scratch/firmware221/*.zip
+scratch/firmware*/
+scratch/*.zip
+support.md
+/.idea/
+/vendor/
+/storage/
+/storage/saves/
+/node_modules
+.phpunit.result.cache
+*.nro
+public/updates/desbloq_patch.zip
+/_converted_titles
+/scripts
+# Nintendo packages
+*.xci
+*.xcz
+*.nsz
+*.nsp
+*.nca
+*.cnmt.xml
+public/010036B0034E4000/
+public/NPShopSwitch-sysmodule-libstratosphere-SDROOT.zip
+public/NPShopSwitch-sysmodule-libstratosphere-main
+public/NPShopSwitch-sysmodule-libstratosphere-main.npdm
+public/NPShopSwitch-sysmodule-modern.zi
+# Local credentials and signing material
+.env
+.env.*
+!.env.example
+**/title.keys
+/vendor/docusign/esign-client/test/Docs/private.pem
+
+# Logs, scratch e backups locais
+/scratch/
+/logs/
+*.log
+*.bak-*
+Thumbs.db
+error_log

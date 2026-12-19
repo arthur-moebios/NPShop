@@ -1,0 +1,155 @@
+name: GMUD - Gestão de Mudança
+description: Registro de solicitação de mudança no sistema
+title: "[GMUD] "
+labels:
+  - GMUD
+assignees: []
+body:
+  - type: checkboxes
+    id: tipo_solicitacao
+    attributes:
+      label: Tipo de Solicitação
+      options:
+        - label: Correção de Bug
+        - label: Melhoria
+        - label: Nova funcionalidade
+        - label: Refatoração técnica
+    validations:
+      required: true
+
+  - type: textarea
+    id: objetivo_mudanca
+    attributes:
+      label: Objetivo da Mudança
+      description: Descreva claramente qual é o objetivo da alteração.
+      placeholder: Explique o que a mudança precisa alcançar.
+    validations:
+      required: true
+
+  - type: textarea
+    id: contexto_solicitacao
+    attributes:
+      label: Contexto da Solicitação
+      description: Explique o problema atual ou a necessidade da mudança.
+      placeholder: |
+        **Comportamento atual**
+        Descreva como o sistema se comporta hoje.
+
+        **Comportamento esperado**
+        Descreva o resultado esperado após a mudança.
+    validations:
+      required: true
+
+  - type: textarea
+    id: escopo_mudanca
+    attributes:
+      label: Escopo da Mudança
+      description: Detalhe o que está incluído e o que não está incluído nesta mudança.
+      placeholder: |
+        ### Incluído
+        - Itens que fazem parte desta mudança
+
+        ### Não incluído
+        - Itens que não fazem parte desta mudança
+    validations:
+      required: true
+
+  - type: textarea
+    id: analise_tecnica
+    attributes:
+      label: Análise Técnica
+      description: Explique o possível ponto de alteração no código (arquivo, função, endpoint, serviço, etc).
+      placeholder: |
+        Exemplo:
+        - Arquivo
+        - Função
+        - Endpoint
+        - Serviço
+    validations:
+      required: false
+
+  - type: textarea
+    id: analise_impacto
+    attributes:
+      label: Análise de Impacto
+      description: Descreva os impactos em cada componente.
+      placeholder: |
+        | Componente      | Impacto |
+        |-----------------|---------|
+        | Backend         |         |
+        | Frontend        |         |
+        | Banco de Dados  |         |
+        | Integrações     |         |
+    validations:
+      required: false
+
+  - type: textarea
+    id: plano_validacao
+    attributes:
+      label: Plano de Validação
+      description: Detalhe como a mudança será testada e validada.
+      placeholder: |
+        1. Passo de teste
+        2. Validação esperada
+        3. Resultado esperado
+    validations:
+      required: true
+
+  - type: textarea
+    id: plano_implementacao
+    attributes:
+      label: Plano de Implementação
+      description: Descreva os passos para implementar a mudança.
+      placeholder: |
+        1. Criar branch
+        2. Implementar alteração
+        3. Realizar testes
+        4. Abrir Pull Request
+    validations:
+      required: true
+
+  - type: textarea
+    id: plano_rollback
+    attributes:
+      label: Plano de Rollback
+      description: Descreva como reverter a mudança em caso de problema.
+      placeholder: |
+        Caso a mudança gere problemas:
+        - Reverter commit
+        - Restaurar versão anterior
+    validations:
+      required: false
+
+  - type: textarea
+    id: evidencias
+    attributes:
+      label: Evidências / Referências
+      description: Inclua logs, prints e links de documentação relevantes.
+      placeholder: |
+        - Logs
+        - Prints
+        - Documentação
+    validations:
+      required: false
+
+  - type: input
+    id: responsavel
+    attributes:
+      label: Responsável
+      description: Quem é o responsável principal por esta GMUD?
+      placeholder: Nome do responsável
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: prioridade
+    attributes:
+      label: Prioridade
+      description: Selecione a prioridade desta solicitação.
+      options:
+        - label: Baixa
+        - label: Média
+        - label: Alta
+        - label: Crítica
+    validations:
+      required: true
