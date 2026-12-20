@@ -25,7 +25,7 @@ NPShop is the web backend and dashboard of the NPShop ecosystem for Nintendo Swi
 | `mobile/` | Flutter mobile app |
 | `protocol/`, `docs/` | Protocol notes and technical documentation |
 
-The Switch client lives in the companion repository **NPShopSwitch**.
+The Nintendo Switch client is not published.
 
 ### Running it yourself
 
@@ -67,7 +67,7 @@ O NPShop é o backend web e o painel do ecossistema NPShop para homebrew de Nint
 | `mobile/` | App mobile em Flutter |
 | `protocol/`, `docs/` | Notas de protocolo e documentação técnica |
 
-O cliente do Switch fica no repositório **NPShopSwitch**.
+O cliente de Nintendo Switch não está publicado.
 
 ### Como rodar por conta própria
 
