@@ -36,7 +36,7 @@ class FtpController extends Controller
         $ftpQuota = 50; // Quota em MB
 
         // Caminho do diretório FTP
-        $ftpHomeDir = "/npshop.org/storage/saves/{$user->id}/";
+        $ftpHomeDir = "/example.com/storage/saves/{$user->id}/";
 
         // Dados do cPanel
         $cpanelUser = (string) config('services.cpanel.user', '');

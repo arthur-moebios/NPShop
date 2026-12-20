@@ -1,7 +1,7 @@
 {
     "version": "2.6.0-1",
     "channel": "alpha",
-    "download_url": "https://npshop.org/alpha/2600-1/NPShopSwitch.nro",
+    "download_url": "https://example.com/alpha/2600-1/NPShopSwitch.nro",
     "asset_name": "NPShopSwitch.nro",
     "sha256": "44462efa1ffba0c6856b97e42365cada2dda8c06fb9977af8b5b87290dcdb393",
     "size": 66111722,

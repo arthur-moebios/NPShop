@@ -192,7 +192,7 @@
                 </div>
 
                 <div class="error-footer">
-                    Se continuar acontecendo, envie os detalhes para <strong>suporte@npshop.org</strong>.
+                    Se continuar acontecendo, envie os detalhes para <strong>suporte@example.com</strong>.
                 </div>
             </div>
         </div>

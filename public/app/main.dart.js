@@ -94899,7 +94899,7 @@ e3(a,b){this.NS(a,b)},
 bp(){this.xK()
 this.le(new A.aBh(this))}}
 A.a5c.prototype={
-a7F(){var s,r=A.aVm("https://npshop.org/api",B.Fz,A.aE(["Accept","application/json"],t.N,t.z),B.FI,new A.a5d()),q=new A.Pw(A.b([B.CK],t.i6))
+a7F(){var s,r=A.aVm("https://example.com/api",B.Fz,A.aE(["Accept","application/json"],t.N,t.z),B.FI,new A.a5d()),q=new A.Pw(A.b([B.CK],t.i6))
 q.N(q,B.Kj)
 s=new A.a8t($,q,$,new A.abZ(51200),!1)
 s.YS$=r

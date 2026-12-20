@@ -374,7 +374,7 @@
                                 </div>
                             </div>
                             <div class="col-md-6">
-                                <input type="url" name="download_url" class="form-control form-control-sm" value="{{ old('download_url') }}" placeholder="https://npshop.org/files/NPShopSwitch.nro">
+                                <input type="url" name="download_url" class="form-control form-control-sm" value="{{ old('download_url') }}" placeholder="https://example.com/files/NPShopSwitch.nro">
                                 <div class="form-text">Se enviar arquivo, a URL e ignorada.</div>
                             </div>
                         </div>

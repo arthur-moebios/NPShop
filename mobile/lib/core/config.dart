@@ -4,13 +4,13 @@ class AppConfig {
   /// emulador Android apontando para `php artisan serve`).
   static const String apiBaseUrl = String.fromEnvironment(
     'NPSHOP_API_BASE',
-    defaultValue: 'https://npshop.org/api',
+    defaultValue: 'https://example.com/api',
   );
 
   /// Base do site (para links/CDN de imagens quando necessário).
   static const String siteBaseUrl = String.fromEnvironment(
     'NPSHOP_SITE_BASE',
-    defaultValue: 'https://npshop.org',
+    defaultValue: 'https://example.com',
   );
 
   static const String appName = 'NPShop';

@@ -40,7 +40,7 @@ The Switch client lives in the companion repository **NPShopSwitch**.
    - Optional: `NUVEMFISCAL_CLIENT_ID`, `NUVEMFISCAL_CLIENT_SECRET`, `CPANEL_USER`, `CPANEL_PASSWORD`, `CPANEL_DOMAIN`, `CATALOG_HTTP_USER_AGENT`
    - Seeder: `SEED_SUPER_ADMIN_EMAIL`, `SEED_SUPER_ADMIN_PASSWORD`
 
-See `config/services.php` for the full list. Expect to fix things: the code was written for one specific deployment and is no longer tested against it.
+See `config/services.php` for the full list. The original domain was removed: default URLs use the reserved placeholder `example.com` (`cdn.example.com` for the CDN). Set `APP_URL`, `NSP_MANIFEST_CDN_BASE_URL` and the other URLs to your own domains, and search the code for `example.com`. Expect to fix things: the code was written for one specific deployment and is no longer tested against it.
 
 ### License
 
@@ -82,7 +82,7 @@ O cliente do Switch fica no repositório **NPShopSwitch**.
    - Opcionais: `NUVEMFISCAL_CLIENT_ID`, `NUVEMFISCAL_CLIENT_SECRET`, `CPANEL_USER`, `CPANEL_PASSWORD`, `CPANEL_DOMAIN`, `CATALOG_HTTP_USER_AGENT`
    - Seeder: `SEED_SUPER_ADMIN_EMAIL`, `SEED_SUPER_ADMIN_PASSWORD`
 
-A lista completa está em `config/services.php`. Conte com ajustes: o código foi escrito para uma instalação específica e não é mais testado nela.
+A lista completa está em `config/services.php`. O domínio original foi removido: as URLs padrão usam o placeholder reservado `example.com` (`cdn.example.com` para o CDN). Configure `APP_URL`, `NSP_MANIFEST_CDN_BASE_URL` e as demais URLs com os seus domínios, e procure `example.com` no código. Conte com ajustes: o código foi escrito para uma instalação específica e não é mais testado nela.
 
 ### Licença
 

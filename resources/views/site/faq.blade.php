@@ -31,7 +31,7 @@
 
         <div class="landing-card nintendo-card mb-3">
             <h2 class="h6 fw-bold">5. Como falar com suporte?</h2>
-            <p class="text-muted mb-0">Envie email para <strong>suporte@npshop.org</strong>.</p>
+            <p class="text-muted mb-0">Envie email para <strong>suporte@example.com</strong>.</p>
         </div>
 
         <div class="landing-card nintendo-card">

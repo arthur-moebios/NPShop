@@ -134,7 +134,7 @@
         </div>
         <div class="cred-row">
             <div class="cred-key">{{ __('Host') }}</div>
-            <div class="cred-val">npshop.org</div>
+            <div class="cred-val">example.com</div>
         </div>
         <div class="cred-row">
             <div class="cred-key">{{ __('Port') }}</div>

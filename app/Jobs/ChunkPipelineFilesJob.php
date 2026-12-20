@@ -49,7 +49,7 @@ class ChunkPipelineFilesJob implements ShouldQueue
 
     public function handle(): void
     {
-        $cdnBase = rtrim((string) config('nsp-manifests.cdn_base_url', 'https://cdn.npshop.org/file/npshop'), '/') . '/';
+        $cdnBase = rtrim((string) config('nsp-manifests.cdn_base_url', 'https://cdn.example.com/file/npshop'), '/') . '/';
 
         $candidates = array_values(array_filter(
             $this->files,

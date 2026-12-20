@@ -1578,7 +1578,7 @@
                 $firstSeen  = $it->created_at ?? null;
                 $lastSeen   = $it->last_seen ?? $it->updated_at ?? $it->created_at;
                 $status     = $it->status ? strtolower($it->status) : 'desconhecido';
-                $icon       = $it->icon_url ?? "https://npshop.org/public/images/switch.png";
+                $icon       = $it->icon_url ?? "https://example.com/public/images/switch.png";
                 $switchModel = trim((string)($it->switch_model ?? ''));
                 $joyConColor = trim((string)($it->joycon_color ?? ''));
                 $joyConLeft = trim((string)($it->joycon_left_color ?? ''));

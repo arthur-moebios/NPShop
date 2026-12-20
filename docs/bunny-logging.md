@@ -13,7 +13,7 @@ Permanent log storage and real-time forwarding are now first-class inputs for th
 ## 2. Real-time log forwarding
 
 1. Still in the **Security > Logging** panel, enable **Log Forwarding**, set the **Protocol** to **TCP (Encrypted)**, and point the **Syslog Endpoint** to this host and port so Bunny can push every request:
-   - **Hostname:** `<server-public-ip>` (this server’s public IP; also acceptable: `npshop.org` once the relevant DNS records resolve to the same address)
+   - **Hostname:** `<server-public-ip>` (this server’s public IP; also acceptable: `example.com` once the relevant DNS records resolve to the same address)
    - **Port:** `1514`
    - **Token:** leave blank unless you configure the `BUNNY_LOG_FORWARDING_TOKEN` env var (not required right now)
 2. Run `php artisan bunny:listen-forwarded-logs --protocol=tls --port=1514` under a process manager. The command listens on `tls://0.0.0.0:1514`, batches the incoming RFC 5424 records, parses the Bunny payload, and applies bytes to the grants using the same `BunnyLogAccountingService` that the archive command uses.

@@ -24,7 +24,7 @@ class NpshopVerifyChunksV3Command extends Command
 
     private S3Client $s3;
     private string $bucket;
-    private string $cdnBase = 'https://cdn.npshop.org/file/npshop/';
+    private string $cdnBase = 'https://cdn.example.com/file/npshop/';
 
     private int $manifests = 0;
     private int $chunks    = 0;

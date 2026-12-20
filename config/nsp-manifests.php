@@ -4,7 +4,7 @@ return [
     'schema' => env('NSP_MANIFEST_SCHEMA', 'nps-v1'),
 
     'cdn_base_url' => rtrim(
-        (string) env('NSP_MANIFEST_CDN_BASE_URL', 'https://cdn.npshop.org/file/npshop'),
+        (string) env('NSP_MANIFEST_CDN_BASE_URL', 'https://cdn.example.com/file/npshop'),
         '/'
     ),
 

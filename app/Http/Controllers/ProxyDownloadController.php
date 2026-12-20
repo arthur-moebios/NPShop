@@ -208,7 +208,7 @@ class ProxyDownloadController extends Controller
             return response()->json(['manifest_url' => null], 404);
         }
 
-        $base = "https://cdn.npshop.org/file/npshop/games/{$tid}/{$ct}";
+        $base = "https://cdn.example.com/file/npshop/games/{$tid}/{$ct}";
         $url  = "{$base}/install.json";
         // chunk_manifest_url is the v3 chunked manifest.json consumed by the
         // sysmodule handoff path (it lists the 64MiB chunks + per-chunk SHA).
@@ -273,7 +273,7 @@ class ProxyDownloadController extends Controller
      */
     private function iconSourceUrls(string $tid): array
     {
-        $urls = ["https://cdn.npshop.org/file/npshop/site/images/{$tid}_icon.jpg"];
+        $urls = ["https://cdn.example.com/file/npshop/site/images/{$tid}_icon.jpg"];
         try {
             $nsuid = DB::table('games')->whereRaw('UPPER(TRIM(titleid)) = ?', [$tid])->value('eshop_nsuid');
             if ($nsuid && \Illuminate\Support\Facades\Schema::hasTable('eshop_titles')) {

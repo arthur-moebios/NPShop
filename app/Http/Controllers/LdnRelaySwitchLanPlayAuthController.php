@@ -19,9 +19,9 @@ class LdnRelaySwitchLanPlayAuthController extends Controller
 
         return response()->json([
             'ok' => true,
-            'relay_host' => (string) config('ldn-relay.public_host', 'npshop.org'),
+            'relay_host' => (string) config('ldn-relay.public_host', 'example.com'),
             'relay_port' => (int) config('ldn-relay.public_udp_port', (int) config('ldn-relay.udp_port', 39000)),
-            'relay_api_base_url' => (string) config('ldn-relay.api_base_url', 'https://npshop.org/api/consoles/ldn-relay'),
+            'relay_api_base_url' => (string) config('ldn-relay.api_base_url', 'https://example.com/api/consoles/ldn-relay'),
         ]);
     }
 }

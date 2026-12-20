@@ -1560,7 +1560,7 @@
             const modal = bootstrap.Modal.getOrCreateInstance(modalEl);
             modal.show();
 
-            const host = window.location.host || 'npshop.org';
+            const host = window.location.host || 'example.com';
             const path = `/index.tfl`;
             bodyEl.innerHTML = `
                 <div class="row g-3 text-start">

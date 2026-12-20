@@ -31,7 +31,7 @@ class AssignmentManager:
         try:
             async with httpx.AsyncClient(timeout=15.0) as client:
                 response = await client.post(
-                    "https://npshop.org/api/consoles/ldn-relay/assignment/pull",
+                    "https://example.com/api/consoles/ldn-relay/assignment/pull",
                     headers={"Authorization": f"Bearer {self.auth_manager.token}"},
                     json={"console_id": device_id}
                 )

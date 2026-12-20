@@ -15,7 +15,7 @@ class ResendService
             ->timeout(10)
             ->retry(3, 500) // tenta 3x com 500ms
             ->post('https://api.resend.com/emails', [
-                'from' => 'Suporte <suporte@mail.npshop.org>',
+                'from' => 'Suporte <suporte@mail.example.com>',
                 'to' => [$to],
                 'subject' => $subject,
                 'html' => $html,

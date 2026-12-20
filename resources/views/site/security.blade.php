@@ -19,7 +19,7 @@
 
         <div class="landing-card nintendo-card mt-3">
             <h2 class="h5 fw-bold">Contato</h2>
-            <p class="text-muted mb-0">Relatos de incidente e solicitações de privacidade: <strong>suporte@npshop.org</strong>.</p>
+            <p class="text-muted mb-0">Relatos de incidente e solicitações de privacidade: <strong>suporte@example.com</strong>.</p>
         </div>
     </div>
 </section>

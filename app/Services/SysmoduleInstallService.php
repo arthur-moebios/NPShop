@@ -673,7 +673,8 @@ class SysmoduleInstallService
         }
 
         $host = strtolower((string) parse_url($trimmed, PHP_URL_HOST));
-        if ($host === '' || !str_contains($host, 'npshop.org')) {
+        $appHost = strtolower((string) parse_url((string) config('app.url'), PHP_URL_HOST));
+        if ($host === '' || $appHost === '' || !str_contains($host, $appHost)) {
             return $trimmed;
         }
 

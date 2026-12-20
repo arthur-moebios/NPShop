@@ -1,6 +1,6 @@
 @php
     $sysmoduleQueueEndpoint = $sysmoduleQueueEndpoint ?? route('consoles.sysmodule.install.queue');
-    $sysmoduleQueueFallbackIcon = 'https://npshop.org/public/images/switch.png';
+    $sysmoduleQueueFallbackIcon = 'https://example.com/public/images/switch.png';
     $sysmoduleQueueDevices = collect($sysmoduleQueueDevices ?? [])->map(function ($item) use ($sysmoduleQueueFallbackIcon) {
         if (is_array($item)) {
             $name = trim((string) ($item['name'] ?? $item['label'] ?? $item['console_name'] ?? $item['device_id'] ?? ''));

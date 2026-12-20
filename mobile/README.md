@@ -30,7 +30,7 @@ flutter pub get
 # Emulador Android apontando para o backend local (php artisan serve):
 flutter run --dart-define=NPSHOP_API_BASE=http://10.0.2.2:8000/api
 
-# Produção (padrão já é https://npshop.org/api):
+# Produção (padrão já é https://example.com/api):
 flutter run
 ```
 

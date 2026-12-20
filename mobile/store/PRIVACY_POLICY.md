@@ -4,7 +4,7 @@ _Última atualização: 26/06/2026_
 
 Esta política descreve como o aplicativo **NPShop** (Android/iOS) coleta, usa e
 protege os dados dos usuários. O app é o cliente móvel do serviço NPShop
-(https://npshop.org).
+(https://example.com).
 
 ## 1. Dados que coletamos
 - **Conta:** e-mail e nome, usados para autenticar você via token (Laravel Sanctum).
@@ -51,8 +51,8 @@ Podemos atualizar esta política. Mudanças relevantes serão comunicadas no app
 no site, com a data de atualização revista acima.
 
 ## 9. Contato
-Dúvidas ou solicitações: **<support-email>** — ou https://npshop.org.
+Dúvidas ou solicitações: **<support-email>** — ou https://example.com.
 
 > **Para publicar:** hospede este texto em uma URL pública (ex.:
-> `https://npshop.org/privacidade`) e informe essa URL nas fichas da Play Store
+> `https://example.com/privacidade`) e informe essa URL nas fichas da Play Store
 > e App Store. Ambas as lojas exigem uma política de privacidade acessível.

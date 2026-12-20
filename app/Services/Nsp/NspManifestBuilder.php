@@ -13,7 +13,7 @@ class NspManifestBuilder
     {
         $this->schema = trim($schema ?? (string) config('nsp-manifests.schema', 'nps-v1'));
         $this->cdnBaseUrl = rtrim(
-            $cdnBaseUrl ?? (string) config('nsp-manifests.cdn_base_url', 'https://cdn.npshop.org/file/npshop'),
+            $cdnBaseUrl ?? (string) config('nsp-manifests.cdn_base_url', 'https://cdn.example.com/file/npshop'),
             '/'
         );
     }

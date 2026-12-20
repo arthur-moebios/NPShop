@@ -69,7 +69,7 @@ class GameSubmitManager:
     async def fetch_me(self) -> dict | None:
         """Fetch current user info + permissions from the server."""
         if MOCK_MODE:
-            return {'id': 1, 'name': 'Jogador Mock', 'email': 'mock@npshop.org', 'is_admin': False, 'plan': None}
+            return {'id': 1, 'name': 'Jogador Mock', 'email': 'mock@example.com', 'is_admin': False, 'plan': None}
 
         headers = {'Authorization': f'Bearer {self.auth_manager.token}', 'Accept': 'application/json'}
         try:

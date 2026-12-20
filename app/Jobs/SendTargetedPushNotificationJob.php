@@ -117,7 +117,7 @@ class SendTargetedPushNotificationJob implements ShouldQueue
 
         $publicKey = (string) config('services.webpush.vapid_public_key');
         $privateKey = (string) config('services.webpush.vapid_private_key');
-        $subject = (string) config('services.webpush.vapid_subject', 'mailto:admin@npshop.org');
+        $subject = (string) config('services.webpush.vapid_subject', 'mailto:admin@example.com');
         if ($publicKey === '' || $privateKey === '') {
             return;
         }

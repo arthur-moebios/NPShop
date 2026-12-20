@@ -15,7 +15,7 @@ class AuthManager:
         self.token = None
         self.user_data = None
         self.is_admin = False
-        self.api_base_url = "https://npshop.org"
+        self.api_base_url = "https://example.com"
         self.load_saved_session()
 
     async def login(self):
@@ -25,7 +25,7 @@ class AuthManager:
             await asyncio.sleep(1) # Simula delay de rede
             self.is_authenticated = True
             self.token = "mock_jwt_token_123"
-            self.user_data = {"name": "Jogador Mock", "email": "mock@npshop.org"}
+            self.user_data = {"name": "Jogador Mock", "email": "mock@example.com"}
             logger.info("Login mockado com sucesso.")
             return True, "Login realizado com sucesso (Mock)."
             

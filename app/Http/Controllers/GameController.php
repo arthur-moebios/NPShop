@@ -3107,7 +3107,8 @@ class GameController extends Controller
         // Mantemos o mesmo endpoint, apenas com query extra neutra.
         if (
             $host !== '' &&
-            str_contains($host, 'npshop.org') &&
+            strtolower((string) parse_url((string) config('app.url'), PHP_URL_HOST)) !== '' &&
+            str_contains($host, strtolower((string) parse_url((string) config('app.url'), PHP_URL_HOST))) &&
             str_contains($path, '/download/')
         ) {
             $separator = str_contains($url, '?') ? '&' : '?';
@@ -5587,7 +5588,7 @@ class GameController extends Controller
 
     private function resolvePremiumSignedLinkSource(): string
     {
-        // 'cdn' routes downloads through the Cloudflare CDN (cdn.npshop.org)
+        // 'cdn' routes downloads through the Cloudflare CDN (cdn.example.com)
         // instead of B2's S3 origin endpoint. B2 direct throttles and drops
         // long connections, which caused download speeds to collapse (54 → 10
         // Mbps) with repeated network_retry_exhausted interrupts. Override via

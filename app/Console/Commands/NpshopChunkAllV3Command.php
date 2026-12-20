@@ -118,7 +118,7 @@ class NpshopChunkAllV3Command extends Command
 
             $manifestKey = $this->manifestKey($type, $row);
             $installKey  = str_replace('manifest.json', 'install.json', $manifestKey);
-            $cdnUrl      = 'https://cdn.npshop.org/file/npshop/' . $row->url;
+            $cdnUrl      = 'https://cdn.example.com/file/npshop/' . $row->url;
             $titleId     = $this->targetTitleId($type, $row);
             $label       = sprintf('%s  %s  %.0f MiB', $titleId, $type, $row->size_bytes / 1048576);
 

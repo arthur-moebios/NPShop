@@ -23,14 +23,14 @@ class HbAppUpdateCheckTest extends TestCase
         HbAppRelease::query()->create([
             'version' => '2.4.0',
             'channel' => 'stable',
-            'download_url' => 'https://npshop.org/files/stable-240.nro',
+            'download_url' => 'https://example.com/files/stable-240.nro',
             'is_active' => true,
             'published_at' => now()->subMinute(),
         ]);
         HbAppRelease::query()->create([
             'version' => '2.5.0-beta.1',
             'channel' => 'beta',
-            'download_url' => 'https://npshop.org/files/beta-250b1.nro',
+            'download_url' => 'https://example.com/files/beta-250b1.nro',
             'is_active' => true,
             'published_at' => now()->subMinute(),
         ]);
@@ -57,14 +57,14 @@ class HbAppUpdateCheckTest extends TestCase
         HbAppRelease::query()->create([
             'version' => '2.4.0',
             'channel' => 'stable',
-            'download_url' => 'https://npshop.org/files/stable-240.nro',
+            'download_url' => 'https://example.com/files/stable-240.nro',
             'is_active' => true,
             'published_at' => now()->subMinute(),
         ]);
         HbAppRelease::query()->create([
             'version' => '2.5.0-beta.1',
             'channel' => 'beta',
-            'download_url' => 'https://npshop.org/files/beta-250b1.nro',
+            'download_url' => 'https://example.com/files/beta-250b1.nro',
             'is_active' => true,
             'published_at' => now()->subMinute(),
             'is_forced' => true,
@@ -97,14 +97,14 @@ class HbAppUpdateCheckTest extends TestCase
         HbAppRelease::query()->create([
             'version' => '2.4.7',
             'channel' => 'stable',
-            'download_url' => 'https://npshop.org/files/stable-247.nro',
+            'download_url' => 'https://example.com/files/stable-247.nro',
             'is_active' => true,
             'published_at' => now()->subMinute(),
         ]);
         HbAppRelease::query()->create([
             'version' => '2.4.7-18 beta',
             'channel' => 'beta',
-            'download_url' => 'https://npshop.org/files/beta-247-18.nro',
+            'download_url' => 'https://example.com/files/beta-247-18.nro',
             'is_active' => true,
             'published_at' => now()->subMinute(),
         ]);
@@ -141,14 +141,14 @@ class HbAppUpdateCheckTest extends TestCase
         HbAppRelease::query()->create([
             'version' => '2.5.11',
             'channel' => 'stable',
-            'download_url' => 'https://npshop.org/files/stable-2511.nro',
+            'download_url' => 'https://example.com/files/stable-2511.nro',
             'is_active' => true,
             'published_at' => now()->subMinutes(10),
         ]);
         HbAppRelease::query()->create([
             'version' => '2.6.0-1',
             'channel' => 'alpha',
-            'download_url' => 'https://npshop.org/alpha/2600-1/NPShopSwitch.nro',
+            'download_url' => 'https://example.com/alpha/2600-1/NPShopSwitch.nro',
             'is_active' => true,
             'required_github_user_id' => 4809,
             'published_at' => now()->subMinute(),
@@ -175,7 +175,7 @@ class HbAppUpdateCheckTest extends TestCase
         HbAppRelease::query()->create([
             'version' => '2.5.7',
             'channel' => 'stable',
-            'download_url' => 'https://npshop.org/files/stable-old.nro',
+            'download_url' => 'https://example.com/files/stable-old.nro',
             'changelog' => 'stable-old-changelog',
             'is_active' => true,
             'published_at' => now()->subDays(3),
@@ -183,7 +183,7 @@ class HbAppUpdateCheckTest extends TestCase
         HbAppRelease::query()->create([
             'version' => '2.5.8',
             'channel' => 'stable',
-            'download_url' => 'https://npshop.org/files/stable-current.nro',
+            'download_url' => 'https://example.com/files/stable-current.nro',
             'changelog' => 'stable-current-changelog',
             'is_active' => true,
             'published_at' => now()->subDay(),
@@ -191,7 +191,7 @@ class HbAppUpdateCheckTest extends TestCase
         HbAppRelease::query()->create([
             'version' => '2.5.8-8',
             'channel' => 'beta',
-            'download_url' => 'https://npshop.org/files/beta-old.nro',
+            'download_url' => 'https://example.com/files/beta-old.nro',
             'changelog' => 'beta-old-changelog',
             'is_active' => true,
             'published_at' => now()->subHours(3),
@@ -199,7 +199,7 @@ class HbAppUpdateCheckTest extends TestCase
         HbAppRelease::query()->create([
             'version' => '2.5.8-9',
             'channel' => 'beta',
-            'download_url' => 'https://npshop.org/files/beta-current.nro',
+            'download_url' => 'https://example.com/files/beta-current.nro',
             'changelog' => 'beta-current-changelog',
             'is_active' => true,
             'published_at' => now()->subHour(),
@@ -240,7 +240,7 @@ class HbAppUpdateCheckTest extends TestCase
             HbAppRelease::query()->create([
                 'version' => $version,
                 'channel' => $channel,
-                'download_url' => "https://npshop.org/files/{$version}.nro",
+                'download_url' => "https://example.com/files/{$version}.nro",
                 'changelog' => $changelog,
                 'is_active' => true,
                 'published_at' => now()->subDays($daysAgo),
@@ -277,7 +277,7 @@ class HbAppUpdateCheckTest extends TestCase
             HbAppRelease::query()->create([
                 'version' => $version,
                 'channel' => $channel,
-                'download_url' => "https://npshop.org/files/{$version}.nro",
+                'download_url' => "https://example.com/files/{$version}.nro",
                 'changelog' => $changelog,
                 'is_active' => true,
                 'published_at' => now()->subDays($daysAgo),

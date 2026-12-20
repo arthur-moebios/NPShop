@@ -60,12 +60,12 @@ flutter build ipa --release
 Bundle id: `org.npshop.app`. Configure o app em App Store Connect com esse id.
 
 ## Configuração de ambiente da API
-O app aponta para `https://npshop.org/api` por padrão (`lib/core/config.dart`).
+O app aponta para `https://example.com/api` por padrão (`lib/core/config.dart`).
 Para apontar outro ambiente sem editar código:
 ```bash
 flutter build appbundle --release \
-  --dart-define=NPSHOP_API_BASE=https://staging.npshop.org/api \
-  --dart-define=NPSHOP_SITE_BASE=https://staging.npshop.org
+  --dart-define=NPSHOP_API_BASE=https://staging.example.com/api \
+  --dart-define=NPSHOP_SITE_BASE=https://staging.example.com
 ```
 
 ## Checklist antes de enviar

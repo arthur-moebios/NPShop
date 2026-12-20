@@ -28,7 +28,7 @@ class ChunkTorrentFilesJob implements ShouldQueue
     public int $timeout = 10800; // 3h: chunking faz stream do CDN, pode ser grande
     public int $tries = 1;
 
-    private const CDN_BASE = 'https://cdn.npshop.org/file/npshop/';
+    private const CDN_BASE = 'https://cdn.example.com/file/npshop/';
     private const MIN_CHUNK_SIZE = 67108864; // 64 MiB
 
     /**

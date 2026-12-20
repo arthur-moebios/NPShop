@@ -11,7 +11,7 @@ class GameTicketPayloadTest extends TestCase
     public function test_accounting_grant_is_not_exposed_as_authorization_token(): void
     {
         $payload = $this->normalize([
-            'download_url' => 'https://cdn.npshop.org/file/npshop/game.nsp',
+            'download_url' => 'https://cdn.example.com/file/npshop/game.nsp',
             'grant_id' => '11111111-2222-3333-4444-555555555555',
         ]);
 

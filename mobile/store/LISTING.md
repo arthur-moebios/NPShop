@@ -43,8 +43,8 @@ Livre / 4+ (sem conteúdo sensível no app). Responder ao questionário de
 classificação de cada loja conforme o conteúdo exibido.
 
 ## URLs obrigatórias
-- Política de privacidade: https://npshop.org/privacidade  (ver PRIVACY_POLICY.md)
-- Suporte: https://npshop.org  •  <support-email>
+- Política de privacidade: https://example.com/privacidade  (ver PRIVACY_POLICY.md)
+- Suporte: https://example.com  •  <support-email>
 
 ## Recursos gráficos necessários (gerar antes de enviar)
 Play Store:

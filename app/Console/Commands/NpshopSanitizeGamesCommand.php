@@ -42,7 +42,7 @@ class NpshopSanitizeGamesCommand extends Command
     private int $rowsDeleted     = 0;
     private int $urlsNormalized  = 0;
 
-    private string $cdnBase = 'https://cdn.npshop.org/file/npshop/';
+    private string $cdnBase = 'https://cdn.example.com/file/npshop/';
 
     public function handle(): int
     {

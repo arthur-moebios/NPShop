@@ -45,7 +45,7 @@ class B2StorageProvider implements FileProviderInterface
 
     public function generateCdnUrl(string $path, ?int $expiresInSeconds = null): string
     {
-        // Serve through the Cloudflare CDN in front of B2 (cdn.npshop.org).
+        // Serve through the Cloudflare CDN in front of B2 (cdn.example.com).
         // The previous implementation returned an S3 presigned *origin* URL
         // (s3.us-east-005.backblazeb2.com), which hits B2 directly and is
         // aggressively rate-limited / drops long connections — the cause of the
@@ -181,7 +181,7 @@ class B2StorageProvider implements FileProviderInterface
     {
         $path = ltrim($this->normalizeCdnPath($path), '/');
 
-        return 'https://cdn.npshop.org/file/npshop/' . $path;
+        return 'https://cdn.example.com/file/npshop/' . $path;
     }
     public function listFolders(User $user, string $parentId = 'root'): array
     {

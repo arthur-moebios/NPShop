@@ -15,7 +15,7 @@
 		<meta name="description" content="NPShop é a ferramenta que o seu switch precisa!"/>
 		<meta name="robots" content="noindex,nofollow"/>
 		<title>NPShop</title>
-		<link rel="canonical" href="https://www.npshop.org"/>
+		<link rel="canonical" href="https://www.example.com"/>
 		<!-- Favicon icon -->
 		<link rel="icon" type="image/png" sizes="16x16" href="{{$logo}}"/>
 		<!-- this page js -->

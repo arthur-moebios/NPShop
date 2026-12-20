@@ -74,7 +74,7 @@ if (!function_exists('nps_resolve_game_db_asset')) {
             return $raw;
         }
         return nps_b2_signed_url(ltrim($raw, '/'))
-            ?? ('https://cdn.npshop.org/file/npshop/' . ltrim($raw, '/'));
+            ?? ('https://cdn.example.com/file/npshop/' . ltrim($raw, '/'));
     }
 }
 
@@ -178,7 +178,7 @@ if (!function_exists('nps_resolve_game_assets')) {
         ?string $image = null,
         ?string $banner = null
     ): array {
-        $fallback = 'https://npshop.org/assets/nogameimage.jpg';
+        $fallback = 'https://example.com/assets/nogameimage.jpg';
         $tid = nps_normalize_titleid($titleId);
 
         $canonicalBanner = null;
@@ -353,8 +353,8 @@ if (!function_exists('nps_console_media_asset')) {
 
         $normalized = preg_replace('/[^a-z0-9]+/', '', $rawConsole);
 
-        $retroBase = 'https://cdn.npshop.org/file/npshop/site/images/consoles/retro/';
-        $monoBase  = 'https://cdn.npshop.org/file/npshop/site/images/consoles/monochrome/';
+        $retroBase = 'https://cdn.example.com/file/npshop/site/images/consoles/retro/';
+        $monoBase  = 'https://cdn.example.com/file/npshop/site/images/consoles/monochrome/';
 
         $map = [
             'switch' => $monoBase . 'nintendo_switch.svg',

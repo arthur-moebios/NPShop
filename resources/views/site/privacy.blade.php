@@ -45,7 +45,7 @@
 
             <section class="mb-0">
                 <h2 class="h5 fw-bold">6. Contato</h2>
-                <p class="text-muted mb-0">Para dúvidas ou solicitações: <strong>suporte@npshop.org</strong>.</p>
+                <p class="text-muted mb-0">Para dúvidas ou solicitações: <strong>suporte@example.com</strong>.</p>
             </section>
         </div>
     </div>

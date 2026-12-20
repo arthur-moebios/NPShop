@@ -218,7 +218,7 @@ class NpshopChunkGameCommand extends Command
                 'Body' => $manifestJson,
                 'ContentType' => 'application/json',
             ]);
-            $this->info("Served at: " . env('CDN_BASE', 'https://cdn.npshop.org')
+            $this->info("Served at: " . env('CDN_BASE', 'https://cdn.example.com')
                 . "/file/{$bucket}/{$relDir}/manifest.json");
         }
 
